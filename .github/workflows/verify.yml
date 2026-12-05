@@ -20,16 +20,16 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
 
-      - name: Install Rust 1.100.0
+      - name: Install Rust 1.100.1
         run: |
-          rustup toolchain install 1.100.0 --profile minimal --component clippy --component rustfmt
-          rustup override set 1.100.0
+          rustup toolchain install 1.100.1 --profile minimal --component clippy --component rustfmt
+          rustup override set 1.100.1
 
       - name: Cache Rust artifacts
         uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install CI tools
-        uses: taiki-e/install-action@v2.90.5
+        uses: taiki-e/install-action@v2.90.14
         with:
           tool: just,cargo-nextest,cargo-deny
 
